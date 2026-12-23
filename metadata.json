@@ -1,0 +1,11 @@
+{
+  "name": "Remix: Zoya - AI Voice Assistant",
+  "description": "An elite, cinematic AI voice assistant with an intelligent and confident personality.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

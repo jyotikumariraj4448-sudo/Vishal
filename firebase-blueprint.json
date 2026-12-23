@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and preferences",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The user's preferred name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp"
+        }
+      },
+      "required": [
+        "displayName",
+        "createdAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single chat message",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who owns this message"
+        },
+        "sender": {
+          "type": "string",
+          "enum": [
+            "user",
+            "zoya"
+          ],
+          "description": "Who sent the message"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "Content of the message"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the message was sent"
+        }
+      },
+      "required": [
+        "userId",
+        "sender",
+        "text",
+        "timestamp"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and preferences"
+    },
+    "/chat_history/{messageId}": {
+      "schema": "Message",
+      "description": "Global table for chat history, secured by userId"
+    }
+  }
+}
